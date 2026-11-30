@@ -13,9 +13,7 @@ class HalamanDetail extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(destinasi.nama),
-      ),
+      appBar: AppBar(title: Text(destinasi.nama)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -60,12 +58,13 @@ class _VisualDestinasi extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Container(
-            decoration: BoxDecoration(
-              color: destinasi.warna.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(20),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Image.asset(
+              destinasi.gambar,
+              fit: BoxFit.cover,
+              semanticLabel: 'Foto ${destinasi.nama}',
             ),
-            child: Icon(destinasi.icon, size: 112, color: destinasi.warna),
           ),
           Positioned(
             left: 16,
@@ -98,10 +97,7 @@ class _InformasiDestinasi extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        HeaderDestinasi(
-          nama: destinasi.nama,
-          kategori: destinasi.kategori,
-        ),
+        HeaderDestinasi(nama: destinasi.nama, kategori: destinasi.kategori),
         const SizedBox(height: 12),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,18 +115,16 @@ class _InformasiDestinasi extends StatelessWidget {
         const SizedBox(height: 20),
         Text(
           'Tentang',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: Theme.of(context).textTheme.titleLarge
+              ?.copyWith(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
         Text(destinasi.deskripsi),
         const SizedBox(height: 20),
         Text(
           'Harga tiket',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: Theme.of(context).textTheme.titleLarge
+              ?.copyWith(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
         Text(destinasi.hargaTiket),

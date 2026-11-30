@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 class Destinasi {
   const Destinasi({
     required this.id,
@@ -8,8 +6,7 @@ class Destinasi {
     required this.kategori,
     required this.deskripsi,
     required this.hargaTiket,
-    required this.icon,
-    required this.warna,
+    required this.gambar,
   });
 
   final int id;
@@ -18,6 +15,5 @@ class Destinasi {
   final String kategori;
   final String deskripsi;
   final String hargaTiket;
-  final IconData icon;
-  final Color warna;
+  final String gambar;
 }

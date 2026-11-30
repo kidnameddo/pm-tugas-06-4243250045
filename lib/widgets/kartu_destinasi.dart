@@ -24,9 +24,10 @@ class KartuDestinasi extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Container(
-                    color: destinasi.warna.withValues(alpha: 0.16),
-                    child: Icon(destinasi.icon, size: 58, color: destinasi.warna),
+                  Image.asset(
+                    destinasi.gambar,
+                    fit: BoxFit.cover,
+                    semanticLabel: 'Foto ${destinasi.nama}',
                   ),
                   Positioned(
                     left: 10,
@@ -62,9 +63,8 @@ class KartuDestinasi extends StatelessWidget {
                       destinasi.nama,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context).textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 3),
                     Row(
